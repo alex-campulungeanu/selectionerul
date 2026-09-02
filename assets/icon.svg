@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3a3f" />
+      <stop offset="100%" stop-color="#1c1c1e" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4fb0ff" />
+      <stop offset="100%" stop-color="#0a84ff" />
+    </linearGradient>
+  </defs>
+
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)" />
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="none" stroke="#5a5a60" stroke-width="6" />
+
+  <!-- selection highlight over a block of "text" -->
+  <rect x="236" y="286" width="440" height="72" rx="14" fill="url(#accent)" opacity="0.95" />
+  <rect x="236" y="404" width="552" height="72" rx="14" fill="url(#accent)" opacity="0.6" />
+  <rect x="236" y="522" width="332" height="72" rx="14" fill="#8e8e93" opacity="0.45" />
+
+  <!-- cursor -->
+  <path d="M604 596 L604 856 L668 794 L708 872 L760 846 L718 770 L804 762 Z"
+        fill="#ececf1" stroke="#1c1c1e" stroke-width="18" stroke-linejoin="round" />
+</svg>

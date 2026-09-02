@@ -1,0 +1,3 @@
+- [x] Set up a CI/CD build pipeline (github actions) to produce macOs `.dmg` releases
+- [x] Add auto-update support so the app pulls new versions from GitHub Releases
+- [ ] Run `scripts/create-selfsigned-cert.sh` and add the `MAC_CERT_P12` / `MAC_CERT_PASSWORD` repo secrets to enable auto-update

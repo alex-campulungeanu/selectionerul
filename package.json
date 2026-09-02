@@ -1,0 +1,83 @@
+{
+  "name": "selectionerul",
+  "version": "0.1.0",
+  "description": "Select text anywhere, ask Copilot, read the answer in a floating window",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "author": "alex-campulungeanu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alex-campulungeanu/selectionerul.git"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"vite\" \"npm:electron:dev\"",
+    "electron:dev": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build": "vite build",
+    "icon": "electron scripts/make-icon.js",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --mac",
+    "release": "npm run build && electron-builder --mac --universal --publish always",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx}\""
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "@types/node": "^20.11.1",
+    "@types/react": "^18.2.21",
+    "@types/react-dom": "^18.2.7",
+    "typescript": "^5.4.2",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "prettier": "^3.9.6",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.selectionerul.app",
+    "productName": "Selectionerul",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "src/capture.js",
+      "src/copilot.js",
+      "src/updater.js",
+      "dist/renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "notarize": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "Selectionerul sends a Copy keystroke to the frontmost app to read the text you selected."
+      }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "alex-campulungeanu",
+        "repo": "selectionerul"
+      }
+    ]
+  }
+}
