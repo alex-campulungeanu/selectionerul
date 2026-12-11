@@ -199,7 +199,7 @@ Selectionerul requires the following macOS permissions:
 - **Screen Recording**: May be needed for some macOS versions to capture text
 - **Network**: To communicate with GitHub Copilot APIs
 
-Grant these permissions in System Settings > Privacy & Security when prompted.
+Grant these permissions in System Settings > Privacy & Security when prompted..
 
 ## Development
 

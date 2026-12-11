@@ -1,6 +1,6 @@
 {
   "name": "selectionerul",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Select text anywhere, ask Copilot, read the answer in a floating window",
   "main": "src/main.js",
   "type": "commonjs",
