@@ -8,11 +8,13 @@ const { autoUpdater } = require("electron-updater");
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 let manualCheck = false;
+let installing = false;
 let timer = null;
 
 function reportManual(type, message, detail) {
-  if (!manualCheck) return;
+  if (!manualCheck && !installing) return;
   manualCheck = false;
+  installing = false;
   dialog.showMessageBox({ type, message, detail, buttons: ["OK"] });
 }
 
@@ -33,7 +35,11 @@ function init() {
 
   autoUpdater.on("error", (err) => {
     console.error("update check failed:", err);
-    reportManual("error", "Update check failed.", err?.message ?? String(err));
+    reportManual(
+      "error",
+      installing ? "Update could not be installed." : "Update check failed.",
+      err?.message ?? String(err),
+    );
   });
 
   autoUpdater.on("update-downloaded", async ({ version }) => {
@@ -47,6 +53,9 @@ function init() {
       cancelId: 1,
     });
     if (response === 0) {
+      // Squirrel.Mac rejects builds whose signature doesn't match the installed
+      // app and reports it only through "error"; surface it instead of doing nothing.
+      installing = true;
       // window-all-closed is prevented in main.js, so force the quit path.
       app.removeAllListeners("window-all-closed");
       autoUpdater.quitAndInstall();

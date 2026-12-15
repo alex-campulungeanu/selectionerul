@@ -173,6 +173,12 @@ Pushing the tag triggers [`.github/workflows/release.yml`](.github/workflows/rel
 
 The tag must match the version in `package.json` or the workflow fails early — this guards against shipping a release whose update feed advertises the wrong version.
 
+DO NOT FORGET TO RUN create-selfsigned-cert.sh
+`
+export GH_TOKEN=$(gh auth token)
+CSC_NAME="Selectionerul Self Signed" npm run release
+`
+
 ## Technical Details
 
 ### Architecture
